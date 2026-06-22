@@ -11,6 +11,7 @@
     "status": "pending",
     "approvedAmount": 0,
     "handlerNote": "",
+    "submitter": "system_migrated",
     "createdAt": "2026-06-21T16:55:43+08:00",
     "updatedAt": "2026-06-21T16:55:43+08:00"
   },
@@ -26,6 +27,7 @@
     "status": "approved",
     "approvedAmount": 1180.5,
     "handlerNote": "Auto verification approved.",
+    "submitter": "system_migrated",
     "createdAt": "2026-06-21T20:51:23+08:00",
     "updatedAt": "2026-06-21T20:51:23+08:00"
   },
@@ -41,7 +43,24 @@
     "status": "approved",
     "approvedAmount": 620,
     "handlerNote": "Auto verification after rename approved.",
+    "submitter": "system_migrated",
     "createdAt": "2026-06-21T20:55:05+08:00",
     "updatedAt": "2026-06-21T20:55:05+08:00"
+  },
+  {
+    "id": "CLM-20260622-0004",
+    "shipmentNo": "SHIP-TEST-001",
+    "storeName": "测试门店A",
+    "contactName": "测试联系人",
+    "eventType": "temperature",
+    "temperatureCelsius": 8.5,
+    "requestedAmount": 500,
+    "description": "这是一个测试申请，用于验证角色权限系统是否正常工作。温度超标导致商品变质。",
+    "status": "pending",
+    "approvedAmount": 0,
+    "handlerNote": "",
+    "submitter": "测试提交人01",
+    "createdAt": "2026-06-22T11:29:43+08:00",
+    "updatedAt": "2026-06-22T11:29:43+08:00"
   }
 ]

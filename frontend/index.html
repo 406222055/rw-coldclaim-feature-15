@@ -7,6 +7,44 @@
     <link rel="stylesheet" href="./styles.css">
   </head>
   <body>
+    <div id="roleModal" class="role-modal" hidden>
+      <div class="role-modal-content">
+        <h2>选择您的身份</h2>
+        <p class="role-modal-desc">请选择进入系统时的身份角色，不同角色拥有不同的操作权限。</p>
+        <div class="role-options">
+          <label class="role-option">
+            <input type="radio" name="roleSelect" value="submitter" checked>
+            <div class="role-card">
+              <div class="role-icon">📝</div>
+              <div class="role-info">
+                <strong>提交人</strong>
+                <small>提交赔付申请，查看自己提交的申请状态</small>
+              </div>
+            </div>
+          </label>
+          <label class="role-option">
+            <input type="radio" name="roleSelect" value="handler">
+            <div class="role-card">
+              <div class="role-icon">✅</div>
+              <div class="role-info">
+                <strong>处理人</strong>
+                <small>查看所有申请，通过/驳回赔付申请</small>
+              </div>
+            </div>
+          </label>
+        </div>
+        <div id="submitterNameGroup" class="submitter-name-group">
+          <label>
+            <span>提交人名称</span>
+            <input id="submitterNameInput" type="text" maxlength="40" placeholder="请输入您的名称标识">
+          </label>
+        </div>
+        <div class="role-modal-actions">
+          <button id="confirmRoleBtn" class="primary-action" type="button">确认进入</button>
+        </div>
+      </div>
+    </div>
+
     <main class="app-shell">
       <section class="workspace">
         <header class="topbar">
@@ -14,26 +52,36 @@
             <p class="eyebrow">Cold Chain Claim</p>
             <h1>冷链配送异常赔付</h1>
           </div>
-          <div class="summary" aria-label="赔付概览">
-            <div>
-              <span id="totalCount">0</span>
-              <small>总申请</small>
+          <div class="topbar-right">
+            <div class="role-indicator" id="roleIndicator">
+              <span class="role-badge" id="roleBadge">未选择</span>
+              <span class="role-name" id="roleName"></span>
+              <button id="switchRoleBtn" class="switch-role-btn" type="button" title="切换身份">切换</button>
             </div>
-            <div>
-              <span id="pendingCount">0</span>
-              <small>待处理</small>
-            </div>
-            <div>
-              <span id="approvedAmount">0</span>
-              <small>已赔付</small>
+            <div class="summary" aria-label="赔付概览">
+              <div title="当前角色可见的申请总数">
+                <span id="totalCount">0</span>
+                <small>可见申请</small>
+              </div>
+              <div title="待处理的申请数量">
+                <span id="pendingCount">0</span>
+                <small>待处理</small>
+              </div>
+              <div title="已赔付总金额">
+                <span id="approvedAmount">0</span>
+                <small>已赔付</small>
+              </div>
             </div>
           </div>
         </header>
 
         <div class="content-grid">
-          <section class="panel form-panel" aria-labelledby="createTitle">
+          <section class="panel form-panel" id="formPanel" aria-labelledby="createTitle">
             <div class="panel-head">
-              <h2 id="createTitle">登记异常赔付</h2>
+              <div>
+                <h2 id="createTitle">登记异常赔付</h2>
+                <p id="formPanelHint">填写信息提交赔付申请</p>
+              </div>
               <span class="badge">新申请</span>
             </div>
             <form id="claimForm" class="claim-form">
@@ -79,7 +127,7 @@
             <div class="panel-head list-head">
               <div>
                 <h2 id="listTitle">赔付处理台</h2>
-                <p>按状态筛选后处理申请，刷新页面仍保留记录。</p>
+                <p id="listPanelHint">按状态筛选后处理申请</p>
               </div>
               <div class="filters">
                 <select id="statusFilter" aria-label="状态筛选">
@@ -113,6 +161,7 @@
               <span class="status-pill"></span>
             </div>
             <p class="meta"></p>
+            <p class="submitter-info"></p>
           </div>
           <div class="amount-block">
             <strong></strong>
