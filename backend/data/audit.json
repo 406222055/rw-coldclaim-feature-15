@@ -214,5 +214,18 @@
     "detail": "角色标识缺失",
     "success": false,
     "errorCode": "ROLE_REQUIRED"
+  },
+  {
+    "id": "AUD-20260622120701-000018",
+    "timestamp": "2026-06-22T12:07:01+08:00",
+    "eventType": "auth_check",
+    "role": "",
+    "submitter": "",
+    "method": "POST",
+    "path": "/api/claims",
+    "remoteAddr": "127.0.0.1:51534",
+    "detail": "角色标识缺失",
+    "success": false,
+    "errorCode": "ROLE_REQUIRED"
   }
 ]

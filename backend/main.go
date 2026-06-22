@@ -16,7 +16,7 @@ import (
 	"time"
 )
 
-const listenAddr = "127.0.0.1:18176"
+const listenAddr = "127.0.0.1:18299"
 
 const (
 	RoleSubmitter = "submitter"
@@ -330,32 +330,36 @@ func (s *claimStore) statsHandler(w http.ResponseWriter, r *http.Request) {
 		requestedAmountTotal += claim.RequestedAmount
 	}
 
-	globalTotal := len(s.claims)
-	globalPending := 0
-	globalApproved := 0.0
-	for _, claim := range s.claims {
-		if claim.Status == "pending" {
-			globalPending++
-		}
-		globalApproved += claim.ApprovedAmount
-	}
-	s.mu.RUnlock()
-
-	writeJSON(w, http.StatusOK, map[string]interface{}{
+	response := map[string]interface{}{
 		"visible": map[string]interface{}{
 			"totalCount":      totalCount,
 			"pendingCount":    pendingCount,
 			"approvedAmount":  approvedAmount,
 			"requestedAmount": requestedAmountTotal,
 		},
-		"global": map[string]interface{}{
+		"role":      role,
+		"submitter": submitter,
+	}
+
+	if role == RoleHandler {
+		globalTotal := len(s.claims)
+		globalPending := 0
+		globalApproved := 0.0
+		for _, claim := range s.claims {
+			if claim.Status == "pending" {
+				globalPending++
+			}
+			globalApproved += claim.ApprovedAmount
+		}
+		response["global"] = map[string]interface{}{
 			"totalCount":     globalTotal,
 			"pendingCount":   globalPending,
 			"approvedAmount": globalApproved,
-		},
-		"role":      role,
-		"submitter": submitter,
-	})
+		}
+	}
+	s.mu.RUnlock()
+
+	writeJSON(w, http.StatusOK, response)
 }
 
 func getRoleFromContext(r *http.Request) string {
