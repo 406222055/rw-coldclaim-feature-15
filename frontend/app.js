@@ -237,6 +237,12 @@ async function loadStats() {
     if (response.ok && result) {
       renderSummary(result.visible || result);
     } else {
+      if (result.errorCode === "ROLE_REQUIRED" || result.errorCode === "INVALID_ROLE" || result.errorCode === "SUBMITTER_REQUIRED") {
+        clearRoleState();
+        updateRoleIndicator();
+        applyRoleToUI();
+        showRoleModal();
+      }
       renderSummaryFromClaims();
     }
   } catch {

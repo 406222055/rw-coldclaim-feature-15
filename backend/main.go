@@ -211,7 +211,7 @@ func roleContextMiddleware(next http.Handler, store *claimStore) http.Handler {
 				}
 			}
 
-			isPublicEndpoint := r.URL.Path == "/api/role-info" || r.URL.Path == "/api/stats"
+			isPublicEndpoint := r.URL.Path == "/api/role-info"
 
 			if !isPublicEndpoint {
 				if role == "" {
@@ -295,6 +295,19 @@ func (s *claimStore) statsHandler(w http.ResponseWriter, r *http.Request) {
 
 	role := getRoleFromContext(r)
 	submitter := getSubmitterFromContext(r)
+
+	if role == "" {
+		writeErrorWithCode(w, http.StatusUnauthorized, "角色标识缺失，请先选择角色身份", ErrorCodeRoleRequired)
+		return
+	}
+	if !validRoles[role] {
+		writeErrorWithCode(w, http.StatusBadRequest, "无效的角色标识", ErrorCodeInvalidRole)
+		return
+	}
+	if role == RoleSubmitter && submitter == "" {
+		writeErrorWithCode(w, http.StatusUnauthorized, "提交人身份标识缺失，请设置提交人名称", ErrorCodeSubmitterRequired)
+		return
+	}
 
 	s.mu.RLock()
 	var visibleClaims []Claim
